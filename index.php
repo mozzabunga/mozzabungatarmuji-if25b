@@ -1,68 +1,30 @@
 <?php
 
-namespace Pbo\Marketplace;
+require('./PropertyConstant.php');
 
-class Produk {
-    // Property
-    private string $kode;
-    private string $nama;
-    private int $harga;
-    private int $stok;
+use Pbo\Marketplace\Produk;
 
-    // Constant
-    public const PAJAK = 0.11;
+// Input ke Property
+$produk = new Produk();
 
-    public function __construct() {
-    }
+$produk ->setKode('P0001')
+        ->setNama('Laptop')
+        ->setHarga(10000000)
+        ->setStok(5);
 
+// Output
+echo "Produk : " . $produk->getNama();
+echo "</br>";
 
-    //setter
-    public function setKode($kode) {
-        $this->kode = $kode;
-        return $this;
-    }
+echo "Harga : " . $produk->getHarga();
+echo "</br>";
 
-     public function setNama($nama) {
-        $this->nama = $nama;
-        return $this;
-    }
+echo "Stok : " . $produk->getStok();
+echo "</br>";
 
-     public function setHarga($harga) {
-        if($harga <= 0) {
-            echo "harga tidak boleh 0";
-            exit();
-        }
-        $this->harga = $harga;
-        return $this;
-    }
+echo "Pajak : " . $produk->pajak() . "%";
+echo "</br>";
 
-     public function setStok($stok) {
-        $this->stok = $stok;
-        return $this;
-    }
-
-    //getter
-    public function getKode() {
-        return $this->kode;
-    }
-
-    public function getNama() {
-        return $this->nama;
-    }
-
-    public function getHarga() {
-        return "Rp.". $this->harga;
-    }
-
-    public function getStok() {
-        return $this->stok ." pcs";
-    }
-
-    public function pajak() {
-        return self::PAJAK * 100;
-    }
-
-    public function total() {
-        return $this->harga + ($this->harga * self::PAJAK); 
-    }
-}
+echo "Harga setelah Pajak: Rp. " . $produk->total();
+echo "</br>";
+?>

@@ -3,19 +3,17 @@
 namespace Pbo\Marketplace;
 
 require_once('./PropertyConstant.php');
+require_once('./Payment.php');
 
 use Pbo\Marketplace\Produk;
+use Pbo\Marketplace\Payment;
 
-class Jasa { //karena make trait jadi kita ubah dari class jasa extends Produk menjadi class jasa { dan kita panggil traitnya dengan use Produk; di dalam class Jasa
+class Jasa {
 
     use Produk;
 
-    public function payment($tipe) {
+    public function payment(Payment $payment) {
 
-        return match($tipe) {
-            "virtual" => 'Virtual Account',
-            "qris" => 'QRIS',
-            default => 'hanya bisa pembayaran va dan qris'
-        };
+        return $payment->pay();
     } 
 }
